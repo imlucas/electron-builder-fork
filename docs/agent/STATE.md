@@ -461,6 +461,8 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   TAR_GZ_UPDATER_MIN_UPDATER_RELEASE, docs, changeset, e2e range); that release shipped without it, so the floor must
   move to the next release (alpha.18). (2) #10740 conflicts with master in website/docs/migration/v27-runtime-changes.md
   only (it already showed mergeable=false before this poll; earlier polls missed reporting it). Both need the owner's OK.
+- Poll 2026-12-20T00:46Z: master `baa3edfda` (#10754, docs: CLI page help output). #10783 and #10785 also edit
+  website/docs/cli.md but still merge cleanly. No other change.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
