@@ -467,6 +467,9 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   `generateToolsetFilenamesTest` (master's test wants an `msi > arm64 1` entry in msi__wix-0.0.0 snap, which this PR
   removed). Being worked on by session_01TELpfLzvh9uXe12FzdpzGJ, 2026-12-21T17:55Z, under the push exception (b):
   failing check caused by the PR's own diff; only msiTestSuite.ts and that snap, both already in the PR.
+  Done 2026-12-21 ~19:10Z (claim cleared): pushed `7e9e0b80a` (legacy-bundle arm64 test snapshots the refusal);
+  fork Windows run 50862232321 66 passed; description updated. Pushing dismissed the maintainer's approval (stale-review
+  setting); he needs to re-approve and approve the new runs.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
