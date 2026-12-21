@@ -470,6 +470,8 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   Done 2026-12-21 ~19:10Z (claim cleared): pushed `7e9e0b80a` (legacy-bundle arm64 test snapshots the refusal);
   fork Windows run 50862232321 66 passed; description updated. Pushing dismissed the maintainer's approval (stale-review
   setting); he needs to re-approve and approve the new runs.
+- Poll 2026-12-21T19:46Z: upstream `Test` on #10774 `7e9e0b80a` passed on every platform. Needs only the maintainer's
+  re-approval. Master `14cab4dc5` (#10794, pnpm clone import); no new conflicts.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
