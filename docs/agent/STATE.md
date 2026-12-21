@@ -472,6 +472,10 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   setting); he needs to re-approve and approve the new runs.
 - Poll 2026-12-21T19:46Z: upstream `Test` on #10774 `7e9e0b80a` passed on every platform. Needs only the maintainer's
   re-approval. Master `14cab4dc5` (#10794, pnpm clone import); no new conflicts.
+- Poll 2026-12-21T20:46Z: the maintainer pushed to two PRs himself (maintainer edits): #10734 merged master
+  (`97a58eea0`, 20:17Z); #10742 added a changeset `.changeset/puny-fans-show.md` (app-builder-lib patch, `f2953fc1a`,
+  20:19Z). Looks like merge prep. Their runs are action_required again. No comments or reviews. Master `e1bfb0cc7`
+  (#10730, unzipper 0.12.5 security). Do not push to these branches without fetching his commits first.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
