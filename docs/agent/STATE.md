@@ -463,6 +463,10 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   only (it already showed mergeable=false before this poll; earlier polls missed reporting it). Both need the owner's OK.
 - Poll 2026-12-20T00:46Z: master `baa3edfda` (#10754, docs: CLI page help output). #10783 and #10785 also edit
   website/docs/cli.md but still merge cleanly. No other change.
+- 2026-12-21T17:46Z: maintainer APPROVED #10774 (17:03Z) and approved its runs; `Test` failed on Linux/Windows/macOS in
+  `generateToolsetFilenamesTest` (master's test wants an `msi > arm64 1` entry in msi__wix-0.0.0 snap, which this PR
+  removed). Being worked on by session_01TELpfLzvh9uXe12FzdpzGJ, 2026-12-21T17:55Z, under the push exception (b):
+  failing check caused by the PR's own diff; only msiTestSuite.ts and that snap, both already in the PR.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
