@@ -483,6 +483,12 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   Effects: #10746, #10770, #10772 are no longer stacked on an open PR (they need a master merge to drop #10738's
   commits, then could go ready); #10781 and #10782 now conflict (stacked on #10772); #10776 follows #10746.
   #10740 still conflicts. All need the owner's OK.
+- Poll 2026-12-21T23:46Z: master `acc9f458e` = maintainer's own #10795 "make the autoUpdater export behave like the
+  updater it stands for" (the getPrototypeOf part of #10739). #10739 now conflicts in electron-updater/src/index.ts and
+  test/src/updater/autoUpdaterBundleTest.ts; #10779's docs sentence ("instanceof is false in this version") is now stale.
+  Upstream Test failed: #10734 (macOS shard 3, blackboxUpdateUniversal.e2e "universal": stayed 1.0.0, 3 tries) and
+  #10744 (Windows shard 12, blackboxWebWinUpdate nsis-web full update cycle: stayed 1.0.0). Master is green. Read-only
+  diagnosis running (caused by PR vs flake). #10742 and #10743 Test passed. #10746, #10770, #10772, #10776 conflict.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
