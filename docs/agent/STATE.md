@@ -476,6 +476,13 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   (`97a58eea0`, 20:17Z); #10742 added a changeset `.changeset/puny-fans-show.md` (app-builder-lib patch, `f2953fc1a`,
   20:19Z). Looks like merge prep. Their runs are action_required again. No comments or reviews. Master `e1bfb0cc7`
   (#10730, unzipper 0.12.5 security). Do not push to these branches without fetching his commits first.
+- Poll 2026-12-21T22:46Z, maintainer review pass (ask 1 effectively answered: he is approving runs and PRs):
+  MERGED #10738 (22:33Z, squash `c7932743c`) and #10774 (22:48Z, `73cea80c6`, after re-approving). APPROVED #10741
+  (22:39Z) and #10744 (22:44Z). Merged master into #10739 (`a6de63459`) and #10743 (`bae90ab28`) himself; #10734 runs
+  now in progress. Master `73cea80c6`. Both squash merges are authored with the owner's work email again.
+  Effects: #10746, #10770, #10772 are no longer stacked on an open PR (they need a master merge to drop #10738's
+  commits, then could go ready); #10781 and #10782 now conflict (stacked on #10772); #10776 follows #10746.
+  #10740 still conflicts. All need the owner's OK.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
