@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-17T01:26Z
+- Last updated: 2026-12-22T00:20Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -316,6 +316,18 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
   compiles, 58 unit tests pass; end-to-end suites not run against the new master.
 - Upstream CI 2026-12-16: the only PR whose workflow runs were not approved in the batch; still at `action_required`.
 - Being worked on by: nobody (2026-12-15T15:55Z)
+- Notification 2026-12-22 (local run, handled about 00:20Z): "checks failed on 7ea7703 (Test Windows (Shard 12), Validate
+  pull request title)". Nothing new beyond the 2026-12-21T23:46Z poll. Head still `7ea770330`; the maintainer APPROVED it
+  (COLLABORATOR, 22:44Z, empty body) and approved the runs. Of 52 check-runs, 48 passed; `Test Windows (Shard 12)` failed
+  (job 157178289343, run 49375066068, 23:17Z; the nsis-web per-machine full update cycle stayed at 1.0.0); "Validate pull
+  request title" is the cancelled duplicate (22:44:10Z), its rerun (22:44:14Z) succeeded; `run-docker-build` skipped;
+  `faraday/cage` in progress since 2026-12-14. No new comments (changeset-bot only), no review comments. mergeable,
+  state `unstable`. Per the diagnosis in "Fleet work 2026-12-17" (poll 23:46Z), the failure is not caused by the diff: the
+  branch predates #10771 (wait for the NSIS update installer to exit), which fixed this error on master. So no push under
+  the exception. Proposed for the owner's OK: merge master (`acc9f458e`) into `test/updater-e2e-per-machine-downgrade`
+  (merge commit, no conflicts expected per merge-tree), run the updater tests, push; the push will probably dismiss the
+  approval (stale-review setting), so the maintainer must re-approve and approve the runs again. Alternative: ask the
+  maintainer to merge master himself, as he did for #10739 and #10743.
 
 ### #10746 — `feat/msi-remember-install-dir`
 
