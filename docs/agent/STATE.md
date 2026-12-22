@@ -489,6 +489,10 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   Upstream Test failed: #10734 (macOS shard 3, blackboxUpdateUniversal.e2e "universal": stayed 1.0.0, 3 tries) and
   #10744 (Windows shard 12, blackboxWebWinUpdate nsis-web full update cycle: stayed 1.0.0). Master is green. Read-only
   diagnosis running (caused by PR vs flake). #10742 and #10743 Test passed. #10746, #10770, #10772, #10776 conflict.
+  Diagnosis done: neither is caused by its PR. #10734: Squirrel.Mac flake (same code passed on the PR's previous head
+  and on master; the warning code is read-only); a re-run should pass. #10744: the branch predates #10771 (wait for the
+  NSIS update installer to exit), which fixed exactly this error on master; merging master fixes it (no conflicts per
+  merge-tree). Logs in the session scratchpad.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
