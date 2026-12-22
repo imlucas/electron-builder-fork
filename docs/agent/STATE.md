@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-22T00:20Z
+- Last updated: 2026-12-22T04:17Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -183,6 +183,19 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
   cancelled duplicate (03:00:37Z); its rerun (03:00:41Z) succeeded. Every other check passed except `run-docker-build`
   (skipped) and `faraday/cage` (in progress since 2026-12-14). No reviews, no review comments, only the changeset-bot
   comment. Still waiting on the re-run request in "Open work" item 6, which the owner sends in the chat.
+- Head now `97a58eea0` (the maintainer's master merge, 2026-12-21 20:17Z).
+- Notification 2026-12-22 (handled about 04:17Z, local run): "checks failed on 97a58ee (Test macOS (Shard 3))". Nothing
+  new: it is the failure the 2026-12-21T23:46Z poll already diagnosed as a Squirrel.Mac flake. Run 50889805550 attempt 2
+  (attempt 1 had no jobs; the maintainer approved the run at 22:27Z), job 157167976291: 1 of 83 test files failed,
+  `blackboxUpdateUniversal.e2e.ts` "universal", `expected '1.0.0' to be '1.0.1'` at line 748 after 3 tries. The PR's 8
+  files contain no updater code, so it is not a fix under the standing exception. Of 51 check-runs every other one passed
+  except `run-docker-build` (skipped) and `faraday/cage` (in progress since 2026-12-14). No reviews, no review comments,
+  only the changeset-bot comment.
+  Waiting on: the maintainer re-running that job. Draft for the owner to send in the chat (needs the owner's yes):
+  "#10734's macOS shard 3 failed in the universal Squirrel.Mac update e2e (the app stayed on 1.0.0). The PR doesn't touch
+  the updater, and the same test passed on its previous head and on master. Could you re-run that job?
+  https://github.com/electron-userland/electron-builder/actions/runs/50889805550/job/157167976291"
+- Being worked on by: nobody (2026-12-22T04:17Z)
 
 ### #10735 — `fix/msi-installdir-property` (merged)
 
