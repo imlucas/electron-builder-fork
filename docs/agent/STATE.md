@@ -541,6 +541,7 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   /home/user/wt/10759, 10760, 10761, 10767, msi-mdm, nsis-mdm still at old heads. Maintainer (Discord, via owner):
   bottom-up merging of the stack is fine; wants the MSI work in for a final regression round before exiting alpha.
 - 2026-12-23T02:50Z: at the owner's OK, marked #10746, #10770, #10772, #10776, #10781, #10782 ready for review.
+- #10784 (`feat/tar-gz-updater`?) being worked on by session_01TELpfLzvh9uXe12FzdpzGJ, 2026-12-23T03:00Z: bump minimum updater release to 7.0.0-alpha.18 (owner's request).
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
