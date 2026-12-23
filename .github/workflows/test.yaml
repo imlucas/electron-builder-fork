@@ -5,6 +5,7 @@ on:
     branches:
       - master
       - release/v*
+      - tmp/ci-remerge-10781-confirm # TEMPORARY (tmp/ci-remerge-10781-confirm only)
   pull_request:
   workflow_dispatch:
     inputs:
@@ -43,6 +44,7 @@ env:
 
 jobs:
   check-if-docker-build:
+    if: false # TEMPORARY (tmp/ci-remerge-10781-confirm only)
     name: Check for Docker image changes
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -123,6 +125,7 @@ jobs:
           # Extract individual platform arrays
           LINUX_SHARDS=$(echo "$SHARD_JSON" | jq -c '.linux')
           WINDOWS_SHARDS=$(echo "$SHARD_JSON" | jq -c '.win32')
+          WINDOWS_SHARDS='[0]' # TEMPORARY (tmp/ci-remerge-10781-confirm only)
           MACOS_SHARDS=$(echo "$SHARD_JSON" | jq -c '.darwin')
 
           # Set outputs
@@ -141,12 +144,9 @@ jobs:
   # -------------------------
 
   test-linux:
+    if: false # TEMPORARY (tmp/ci-remerge-10781-confirm only)
     name: Test Linux (Shard ${{ matrix.shard }})
     needs: [check-if-docker-build, run-docker-build, validate-and-shard]
-    if: |
-      !cancelled() &&
-      needs.check-if-docker-build.result == 'success' &&
-      (needs.run-docker-build.result == 'success' || needs.run-docker-build.result == 'skipped')
     strategy:
       fail-fast: false
       matrix:
@@ -250,6 +250,7 @@ jobs:
       - name: Run shard
         run: pnpm ci:test
         env:
+          TEST_FILES: msiInstall,msiexecHelperTest # TEMPORARY (tmp/ci-remerge-10781-confirm only)
           CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
           VITEST_SHARD_INDEX: ${{ matrix.shard }}
           VITEST_EXPECTED_SHARD_COUNT: ${{ strategy.job-total }}
@@ -263,6 +264,7 @@ jobs:
           name: ${{ matrix.platform }}-${{ matrix.shard }}
 
   test-macos:
+    if: false # TEMPORARY (tmp/ci-remerge-10781-confirm only)
     name: Test macOS (Shard ${{ matrix.shard }})
     needs: validate-and-shard
     strategy:
@@ -344,12 +346,9 @@ jobs:
 
   # Need to separate from other tests because logic is specific to when TOKEN env vars are set
   test-updater:
+    if: false # TEMPORARY (tmp/ci-remerge-10781-confirm only)
     name: Test Updater
     needs: [check-if-docker-build, run-docker-build]
-    if: |
-      !cancelled() &&
-      needs.check-if-docker-build.result == 'success' &&
-      (needs.run-docker-build.result == 'success' || needs.run-docker-build.result == 'skipped')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -426,6 +425,7 @@ jobs:
           name: updater
 
   test-snap:
+    if: false # TEMPORARY (tmp/ci-remerge-10781-confirm only)
     name: Test Snap (${{ matrix.core }})
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -505,12 +505,9 @@ jobs:
   # package mirror at times serves the ~100 MB of flatpak, flatpak-builder and their dependencies at ~50 kB/s. The flatpak user
   # installation is a directory on the runner, mounted into the container.
   test-flatpak:
+    if: false # TEMPORARY (tmp/ci-remerge-10781-confirm only)
     name: Test Flatpak
     needs: [check-if-docker-build, run-docker-build]
-    if: |
-      !cancelled() &&
-      needs.check-if-docker-build.result == 'success' &&
-      (needs.run-docker-build.result == 'success' || needs.run-docker-build.result == 'skipped')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
@@ -599,6 +596,7 @@ jobs:
           name: flatpak
 
   test-e2e:
+    if: false # TEMPORARY (tmp/ci-remerge-10781-confirm only)
     name: Test e2e Auto Updater Linux (${{ matrix.test_config.id }})
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -726,9 +724,9 @@ jobs:
   # -------------------------
 
   merge-smart-cache:
+    if: false # TEMPORARY (tmp/ci-remerge-10781-confirm only)
     name: Merge smart cache and test reports
     needs: [test-linux, test-windows, test-macos, test-e2e, test-updater, test-snap, test-flatpak]
-    if: "!cancelled()"
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
