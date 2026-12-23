@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-23T00:50Z
+- Last updated: 2026-12-23T01:05Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -258,7 +258,7 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
 - Description: updated 2026-12-15 with a "Merged with master" section and an "Electron 43 versus 44 on a real Mac" section.
 - Next action: none until review.
 - Asked of the maintainer on 2026-12-16: ask 3 (see "Asks to the maintainer").
-- Being worked on by: nobody (2026-12-15T21:11Z)
+- Being worked on by: session_01TELpfLzvh9uXe12FzdpzGJ (merging master at the owner's request), 2026-12-23T01:05Z
 - Notification 2026-12-16 (handled about 13:40Z): "checks failed on 4f27b22 (Validate pull request title)". It is the
   cancelled superseded duplicate (run started 03:04:13Z); its rerun (03:04:17Z) succeeded. Head unchanged at `4f27b22a7`.
   Every other check on the head passed, including all `Test` shards, `Test Updater` and the Linux updater e2e jobs; only
@@ -274,7 +274,7 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
 - Waiting on: the owner. Three review-round behaviours are compile-checked only and have never run on Windows; the owner may
   still reverse `allowElevation: false` exiting 740. Needs the owner's Windows machine.
 - Next action: none for a session until the owner has run it.
-- Being worked on by: nobody (2026-12-15T15:55Z)
+- Being worked on by: session_01TELpfLzvh9uXe12FzdpzGJ (merging master at the owner's request), 2026-12-23T01:05Z
 - Notification 2026-12-16 (handled about 13:48Z): "checks failed on f26da22 (Validate pull request title)". It is the
   cancelled superseded duplicate (run started 03:04:50Z); its rerun (03:04:55Z) succeeded. Head unchanged at `f26da22eb`.
   Upstream CI was approved and every other check on the head passed, including all `Test` shards, `Test Updater`, snap,
@@ -328,7 +328,7 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
 - Next action: snapshot ordering with #10733 (see there). Checked 2026-12-15: merged locally with master `9aa5f2d03`,
   compiles, 58 unit tests pass; end-to-end suites not run against the new master.
 - Upstream CI 2026-12-16: the only PR whose workflow runs were not approved in the batch; still at `action_required`.
-- Being worked on by: nobody (2026-12-15T15:55Z)
+- Being worked on by: session_01TELpfLzvh9uXe12FzdpzGJ (merging master at the owner's request), 2026-12-23T01:05Z
 - Notification 2026-12-22 (local run, handled about 00:20Z): "checks failed on 7ea7703 (Test Windows (Shard 12), Validate
   pull request title)". Nothing new beyond the 2026-12-21T23:46Z poll. Head still `7ea770330`; the maintainer APPROVED it
   (COLLABORATOR, 22:44Z, empty body) and approved the runs. Of 52 check-runs, 48 passed; `Test Windows (Shard 12)` failed
@@ -366,7 +366,7 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
 - 2026-12-16 fleet work for #10759: commits `3f3378922` (upgrade-only rule) and `a58f23e97` (e2e checks the install
   directory; assisted scope limit documented). Windows fork CI passed. Verified ready, but stays a draft until #10735 and
   #10738 merge.
-- Being worked on by: being worked on by session_01TELpfLzvh9uXe12FzdpzGJ (fleet merging master after #10735), 2026-12-17T01:26Z
+- Being worked on by: session_01TELpfLzvh9uXe12FzdpzGJ (merging master at the owner's request), 2026-12-23T01:05Z
 
 ### Closed
 
@@ -523,6 +523,8 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   NsisTarget.ts (also in #10740) and v27-runtime-changes.md (also in #10739, #10740). GitHub still reports #10734
   mergeable; the conflict set is unchanged (#10739, #10740, #10746, #10770, #10772, #10776, #10781, #10782).
   Master Test was running when polled.
+- 2026-12-23T01:05Z: owner asked to fix all merge conflicts and failing builds. Claimed by session_01TELpfLzvh9uXe12FzdpzGJ:
+  #10739, #10740, #10744, #10746, #10770, #10772, #10776, #10781, #10782 (merge commits only, no force).
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
