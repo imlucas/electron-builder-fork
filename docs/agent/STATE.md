@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-23T15:55Z
+- Last updated: 2026-12-23T16:50Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -567,6 +567,12 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   "Validate pull request title" on #10740, #10741 and #10732: cancelled duplicates (superseded within 5 s); the rerun on
   the same head passed each time. Nothing to push. Correction: #10733 is a draft (never marked ready), not "ready" as
   noted earlier. Drafts' runs and #10773, #10731 Semver await the maintainer's approval.
+  Lesson: pushing and editing a PR description within seconds starts two "Semantic Versioning enforcer" runs
+  (pr-semantic.yml triggers on synchronize and edited, cancel-in-progress), and the cancelled one stays red. Leave a
+  gap (wait for the first run to start or finish) between a push and a description edit. Clearing the existing three
+  needs the maintainer to re-run the cancelled runs; the owner was told.
+- Poll 2026-12-23T16:46Z: maintainer merged #10776 (master `543e74403`) and approved #10772 (Test running). #10770 Test
+  passed. #10770, #10772, #10781, #10782 still mergeable after the merge.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
