@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-23T17:50Z
+- Last updated: 2026-12-23T18:55Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -574,6 +574,11 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
 - Poll 2026-12-23T16:46Z: maintainer merged #10776 (master `543e74403`) and approved #10772 (Test running). #10770 Test
   passed. #10770, #10772, #10781, #10782 still mergeable after the merge.
 - Poll 2026-12-23T17:46Z: #10772 Test passed (approved; ready to merge). #10781, #10782 runs still action_required.
+- Poll 2026-12-23T18:46Z: maintainer merged #10744 (`f29c1fade`), #10770 (`cb95fa012`), #10772 (`a5009f9c9`) and #10739
+  (`754daa45c`). #10782 Test passed, #10781 Test running. Now conflicting: #10781, #10782 (msiInstall.e2e.ts, msiexec.ts,
+  snapshot, msiexecHelperTest.ts), #10779 (electron-updater index.ts, auto-update.md), #10784 (index.ts, test.yaml).
+  Under the owner's "fix anything failing, conflicted or red": #10779, #10781, #10782, #10784 being worked on by
+  session_01TELpfLzvh9uXe12FzdpzGJ, 2026-12-23T18:55Z.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
