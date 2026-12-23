@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-23T01:52Z
+- Last updated: 2026-12-23T02:40Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -258,7 +258,7 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
 - Description: updated 2026-12-15 with a "Merged with master" section and an "Electron 43 versus 44 on a real Mac" section.
 - Next action: none until review.
 - Asked of the maintainer on 2026-12-16: ask 3 (see "Asks to the maintainer").
-- Being worked on by: session_01TELpfLzvh9uXe12FzdpzGJ (merging master at the owner's request), 2026-12-23T01:05Z
+- Being worked on by: nobody (2026-12-23T02:40Z)
 - Notification 2026-12-16 (handled about 13:40Z): "checks failed on 4f27b22 (Validate pull request title)". It is the
   cancelled superseded duplicate (run started 03:04:13Z); its rerun (03:04:17Z) succeeded. Head unchanged at `4f27b22a7`.
   Every other check on the head passed, including all `Test` shards, `Test Updater` and the Linux updater e2e jobs; only
@@ -274,7 +274,7 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
 - Waiting on: the owner. Three review-round behaviours are compile-checked only and have never run on Windows; the owner may
   still reverse `allowElevation: false` exiting 740. Needs the owner's Windows machine.
 - Next action: none for a session until the owner has run it.
-- Being worked on by: session_01TELpfLzvh9uXe12FzdpzGJ (merging master at the owner's request), 2026-12-23T01:05Z
+- Being worked on by: nobody (2026-12-23T02:40Z)
 - Notification 2026-12-16 (handled about 13:48Z): "checks failed on f26da22 (Validate pull request title)". It is the
   cancelled superseded duplicate (run started 03:04:50Z); its rerun (03:04:55Z) succeeded. Head unchanged at `f26da22eb`.
   Upstream CI was approved and every other check on the head passed, including all `Test` shards, `Test Updater`, snap,
@@ -328,7 +328,7 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
 - Next action: snapshot ordering with #10733 (see there). Checked 2026-12-15: merged locally with master `9aa5f2d03`,
   compiles, 58 unit tests pass; end-to-end suites not run against the new master.
 - Upstream CI 2026-12-16: the only PR whose workflow runs were not approved in the batch; still at `action_required`.
-- Being worked on by: session_01TELpfLzvh9uXe12FzdpzGJ (merging master at the owner's request), 2026-12-23T01:05Z
+- Being worked on by: nobody (2026-12-23T02:40Z)
 - Notification 2026-12-22 (local run, handled about 00:20Z): "checks failed on 7ea7703 (Test Windows (Shard 12), Validate
   pull request title)". Nothing new beyond the 2026-12-21T23:46Z poll. Head still `7ea770330`; the maintainer APPROVED it
   (COLLABORATOR, 22:44Z, empty body) and approved the runs. Of 52 check-runs, 48 passed; `Test Windows (Shard 12)` failed
@@ -366,7 +366,7 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
 - 2026-12-16 fleet work for #10759: commits `3f3378922` (upgrade-only rule) and `a58f23e97` (e2e checks the install
   directory; assisted scope limit documented). Windows fork CI passed. Verified ready, but stays a draft until #10735 and
   #10738 merge.
-- Being worked on by: session_01TELpfLzvh9uXe12FzdpzGJ (merging master at the owner's request), 2026-12-23T01:05Z
+- Being worked on by: nobody (2026-12-23T02:40Z)
 
 ### Closed
 
@@ -531,6 +531,15 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   #10739 and #10740 updated. MSI stacks (#10746/#10776, #10770, #10772/#10781/#10782) in progress via agents.
 - Poll 2026-12-23T01:46Z: the three new heads are mergeable; upstream Test, Labeler and Semver runs are
   action_required (need the maintainer's approval to run). Only changeset-bot comments.
+- 2026-12-23T02:40Z: MSI stacks merged with master (all via merge commits, fork Windows CI green on each):
+  #10746 `b7d95408e` (run 51220378408, 84 passed), #10776 `62e9d8590` (merged #10746's new head; run 51220441215),
+  #10770 `16d230bf6` (run 51221448554, msiInstall 5/5), #10772 `34da2e11a` (run 51221773737, 30 passed),
+  #10781 `bbe75dbbd` (merged #10772's new head; run 51221778541, 46 passed), #10782 `6c768529b` (run 51221786015,
+  40 passed). Conflicts were add/add from #10738's squash; master's copies equalled #10738's tip, so branch sides were
+  kept and each PR's diff against master equals its own diff. All nine PRs mergeable. Claims cleared.
+  Left over: tmp/ci-merge-* branches on the fork (sessions cannot delete remote branches); stale local worktrees
+  /home/user/wt/10759, 10760, 10761, 10767, msi-mdm, nsis-mdm still at old heads. Maintainer (Discord, via owner):
+  bottom-up merging of the stack is fine; wants the MSI work in for a final regression round before exiting alpha.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
