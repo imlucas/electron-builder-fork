@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-22T04:17Z
+- Last updated: 2026-12-23T00:50Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -518,6 +518,11 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   and on master; the warning code is read-only); a re-run should pass. #10744: the branch predates #10771 (wait for the
   NSIS update installer to exit), which fixed exactly this error on master; merging master fixes it (no conflicts per
   merge-tree). Logs in the session scratchpad.
+- Poll 2026-12-23T00:46Z: master `62ad12bd7` = maintainer's #10796 (merge target options into a copy of the platform
+  options) and #10797 (merge mas options into a copy of the mac ones). Touches platformPackager.ts (also in #10734),
+  NsisTarget.ts (also in #10740) and v27-runtime-changes.md (also in #10739, #10740). GitHub still reports #10734
+  mergeable; the conflict set is unchanged (#10739, #10740, #10746, #10770, #10772, #10776, #10781, #10782).
+  Master Test was running when polled.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
