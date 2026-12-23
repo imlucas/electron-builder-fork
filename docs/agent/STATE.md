@@ -561,6 +561,7 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   renamed entry; run 51254217124, 32/32), #10781 `e42b8970e` (run 51254297335, 48/48), #10782 `aad468194` + `dd7412ed9`
   (runner-regenerated nsisSystemInstall snapshot, order only; run 51254304964, 42/42). Claims cleared. More tmp/ci-remerge-*
   branches left on the fork.
+- Poll 2026-12-23T05:46Z: #10776 Test passed (approved by the maintainer, mergeable). #10770, #10772, #10781, #10782 new heads mergeable; their runs are action_required (need the maintainer's approval). Only changeset-bot comments.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
