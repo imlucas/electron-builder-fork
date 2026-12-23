@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-23T05:50Z
+- Last updated: 2026-12-23T15:55Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -562,6 +562,11 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   (runner-regenerated nsisSystemInstall snapshot, order only; run 51254304964, 42/42). Claims cleared. More tmp/ci-remerge-*
   branches left on the fork.
 - Poll 2026-12-23T05:46Z: #10776 Test passed (approved by the maintainer, mergeable). #10770, #10772, #10781, #10782 new heads mergeable; their runs are action_required (need the maintainer's approval). Only changeset-bot comments.
+- 2026-12-23T15:55Z, owner asked to fix anything failing, conflicted or red. Swept all 25 open PRs of the owner: all
+  mergeable, no failed Test run. #10770 and #10772 Test running (maintainer approved). The only red checks are
+  "Validate pull request title" on #10740, #10741 and #10732: cancelled duplicates (superseded within 5 s); the rerun on
+  the same head passed each time. Nothing to push. Correction: #10733 is a draft (never marked ready), not "ready" as
+  noted earlier. Drafts' runs and #10773, #10731 Semver await the maintainer's approval.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
