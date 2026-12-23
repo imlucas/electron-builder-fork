@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-23T21:05Z
+- Last updated: 2026-12-23T21:50Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -589,6 +589,7 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   after its CI runs are approved and done, to avoid a second Semver run being cancelled (see the lesson above).
 - Poll 2026-12-23T19:46Z: the four new heads are mergeable; #10781, #10782 runs action_required (maintainer approval). Only changeset-bot comments.
 - Poll 2026-12-23T20:46Z: maintainer merged #10737 (`9e140a835`) and #10742 (`ffa3f15b6`). #10781 Test running. #10732 now conflicts (auto-update.md). #10732 merged with master (claim cleared, 21:05Z): auto-update.md kept the 6.9.0 floor plus master's first-request note; #10742's new compatibility matrix split at 6.9.0 (6.9.0 behaves like 7.0.0-alpha.13: cross-format = one full download), footnotes 1 and 3 and the boundaries paragraph name 6.9.0. packageMetadataTest, blockmapV3BuilderTest, blockmapFormatTest + ci:validate pass. Description not yet updated (wait for CI, see lesson).
+- Poll 2026-12-23T21:46Z: #10781 Test passed. #10732's new head is mergeable, its runs action_required. Nothing else changed.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
