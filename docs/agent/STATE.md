@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-23T03:50Z
+- Last updated: 2026-12-23T04:50Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -552,6 +552,10 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
 - 2026-12-23T03:20Z: #10784 (`feat/targz-updater`) `858dc695b`: TAR_GZ_UPDATER_MIN_UPDATER_RELEASE 7.0.0-alpha.17 -> alpha.18 (docs, changeset, e2e range, boundary test `>=7.0.0-alpha.17` unsupported). Latest electron-updater release is still alpha.17. tarGzAutoUpdateTest + ci:validate pass. Description updated. Claim cleared. If the next release ships without #10784, bump again.
 - Poll 2026-12-23T02:46Z: the maintainer approved the Test runs on all new heads (#10739, #10740, #10744, the six MSI PRs) and re-ran #10734's Test. All in progress, no failures yet. Only changeset-bot comments.
 - Poll 2026-12-23T03:46Z: upstream Test passed on all new heads: #10734 (re-run; the Squirrel.Mac flake did not recur), #10739, #10740, #10744 (the nsis-web failure is gone after the master merge), #10746, #10770, #10772, #10776, #10781, #10782. #10784 (draft, `858dc695b`) runs still action_required.
+- Poll 2026-12-23T04:46Z: maintainer approved and squash-merged #10746 (master `4d08fd395`), approved #10776 and merged master
+  into it himself (`1fd96ef35`; Test running). #10770 and #10772 now conflict (msiInstall.e2e.ts / its snapshot), and
+  #10781, #10782 with them. Under the owner's "fix all merge conflicts": #10770, #10772, #10781, #10782 being worked on
+  by session_01TELpfLzvh9uXe12FzdpzGJ, 2026-12-23T04:50Z.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
