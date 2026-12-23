@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-23T18:55Z
+- Last updated: 2026-12-23T19:40Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -579,6 +579,14 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   snapshot, msiexecHelperTest.ts), #10779 (electron-updater index.ts, auto-update.md), #10784 (index.ts, test.yaml).
   Under the owner's "fix anything failing, conflicted or red": #10779, #10781, #10782, #10784 being worked on by
   session_01TELpfLzvh9uXe12FzdpzGJ, 2026-12-23T18:55Z.
+  Done, merge commits only, claims cleared:
+  #10781 `64ae4ed45` (fork Windows run 51412136852, 49 passed), #10782 `fcfa0cd42` (run 51412144859, 43 passed),
+  #10779 `99e66639a` (kept MacInstallAccess + NsisInstallAccess exports; macOS docs section verbatim, Windows section
+  aligned to it and now uses `autoUpdater instanceof NsisUpdater`; stale "instanceof is false" paragraph removed; 121
+  tests pass on Linux), #10784 `6a73013f7` + `a3218717e` (TarGzUpdater added to #10795's bundle-test class list; test.yaml
+  keeps both matrix entries, zizmor clean; fork tar.gz e2e run 51412218935 passed).
+  Pending: #10779's description still says #10739 is open and that instanceof is false (lines 3, 7, 9); update it only
+  after its CI runs are approved and done, to avoid a second Semver run being cancelled (see the lesson above).
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
