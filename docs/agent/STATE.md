@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-23T04:50Z
+- Last updated: 2026-12-23T05:50Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -556,6 +556,11 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   into it himself (`1fd96ef35`; Test running). #10770 and #10772 now conflict (msiInstall.e2e.ts / its snapshot), and
   #10781, #10782 with them. Under the owner's "fix all merge conflicts": #10770, #10772, #10781, #10782 being worked on
   by session_01TELpfLzvh9uXe12FzdpzGJ, 2026-12-23T04:50Z.
+  Done (merge commits; fork Windows CI regenerate + confirm runs green): #10770 `90f817082` (master's three INSTALLDIR
+  tests kept, then #10770's repair test; run 51252770235, 7/7), #10772 `618429506` (snapshot: SYSTEM entries + master's
+  renamed entry; run 51254217124, 32/32), #10781 `e42b8970e` (run 51254297335, 48/48), #10782 `aad468194` + `dd7412ed9`
+  (runner-regenerated nsisSystemInstall snapshot, order only; run 51254304964, 42/42). Claims cleared. More tmp/ci-remerge-*
+  branches left on the fork.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
