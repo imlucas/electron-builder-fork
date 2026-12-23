@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-23T19:40Z
+- Last updated: 2026-12-23T19:50Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -587,6 +587,7 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   keeps both matrix entries, zizmor clean; fork tar.gz e2e run 51412218935 passed).
   Pending: #10779's description still says #10739 is open and that instanceof is false (lines 3, 7, 9); update it only
   after its CI runs are approved and done, to avoid a second Semver run being cancelled (see the lesson above).
+- Poll 2026-12-23T19:46Z: the four new heads are mergeable; #10781, #10782 runs action_required (maintainer approval). Only changeset-bot comments.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
