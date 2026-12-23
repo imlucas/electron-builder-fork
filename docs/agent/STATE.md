@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-23T02:50Z
+- Last updated: 2026-12-23T03:20Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -541,7 +541,7 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   /home/user/wt/10759, 10760, 10761, 10767, msi-mdm, nsis-mdm still at old heads. Maintainer (Discord, via owner):
   bottom-up merging of the stack is fine; wants the MSI work in for a final regression round before exiting alpha.
 - 2026-12-23T02:50Z: at the owner's OK, marked #10746, #10770, #10772, #10776, #10781, #10782 ready for review.
-- #10784 (`feat/tar-gz-updater`?) being worked on by session_01TELpfLzvh9uXe12FzdpzGJ, 2026-12-23T03:00Z: bump minimum updater release to 7.0.0-alpha.18 (owner's request).
+- 2026-12-23T03:20Z: #10784 (`feat/targz-updater`) `858dc695b`: TAR_GZ_UPDATER_MIN_UPDATER_RELEASE 7.0.0-alpha.17 -> alpha.18 (docs, changeset, e2e range, boundary test `>=7.0.0-alpha.17` unsupported). Latest electron-updater release is still alpha.17. tarGzAutoUpdateTest + ci:validate pass. Description updated. Claim cleared. If the next release ships without #10784, bump again.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
