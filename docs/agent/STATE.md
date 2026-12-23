@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-23T02:50Z (poll; earlier entries carry later estimates)
+- Last updated: 2026-12-23T03:07Z (local run, #10740; earlier entries carry later estimates)
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -269,7 +269,7 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
 
 ### #10740 — `fix/nsis-silent-per-machine-elevation`
 
-- Head: `f26da22eb`
+- Head: `4f4ba23bb` (master merge, docs conflict, pushed 2026-12-23; see "Fleet work 2026-12-17")
 - Status: ready for review
 - Waiting on: the owner. Three review-round behaviours are compile-checked only and have never run on Windows; the owner may
   still reverse `allowElevation: false` exiting 740. Needs the owner's Windows machine.
@@ -280,6 +280,14 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
   Upstream CI was approved and every other check on the head passed, including all `Test` shards, `Test Updater`, snap,
   flatpak and the Linux updater e2e jobs; only `faraday/cage` is still in progress. No reviews, no review comments, no
   human comments. Nothing to do.
+- Notification 2026-12-23 (local run, handled about 03:07Z): "checks failed on 4f4ba23 (Validate pull request title)". It
+  is the cancelled superseded duplicate (02:24:51Z, cancelled 02:24:53Z); its rerun (02:24:56Z) succeeded. The same
+  happened to `Semantic Versioning enforcer` (run 51221511030 cancelled, 51222175249 succeeded). Head `4f4ba23bb`,
+  mergeable (state `unstable`). The maintainer approved the runs; at 02:49Z `Test` (run 51221511095) was still in progress:
+  of 51 check-runs, none failed; every completed one passed (Linux shards 0-1, macOS shard 1, Windows shards 2 and 5-9,
+  `Test Updater`, Flatpak, Snap, 14 of 15 Linux updater e2e jobs); `run-docker-build` skipped; `faraday/cage` in progress
+  since 2026-12-14. No reviews, no review comments, only the changeset-bot comment. Nothing to do. Waiting on: `Test` to
+  finish, then the owner's Windows run as above.
 
 ### #10741 — `docs/nsis-silent-install-deployment`
 
