@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-23T01:05Z
+- Last updated: 2026-12-23T01:52Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -525,6 +525,12 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   Master Test was running when polled.
 - 2026-12-23T01:05Z: owner asked to fix all merge conflicts and failing builds. Claimed by session_01TELpfLzvh9uXe12FzdpzGJ:
   #10739, #10740, #10744, #10746, #10770, #10772, #10776, #10781, #10782 (merge commits only, no force).
+  Pushed: #10740 `4f4ba23bb` (docs conflict, both sections kept), #10739 `2e501b6c7` + `c8856d5ce` (took #10795's proxy
+  and bundle test, re-added the macOS installAccess check, changeset no longer claims instanceof, MacInstallAccess
+  export restored), #10744 `4583c7a2f` (clean; picks up #10771). Linux tests + ci:validate pass on each. Descriptions of
+  #10739 and #10740 updated. MSI stacks (#10746/#10776, #10770, #10772/#10781/#10782) in progress via agents.
+- Poll 2026-12-23T01:46Z: the three new heads are mergeable; upstream Test, Labeler and Semver runs are
+  action_required (need the maintainer's approval to run). Only changeset-bot comments.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
