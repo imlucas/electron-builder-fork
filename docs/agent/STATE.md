@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-24T20:25Z
+- Last updated: 2026-12-24T20:26Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -597,6 +597,12 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   regenerated on Windows, confirm run 51659768572 passed; 196 unit tests and ci:validate pass on Linux). All four are
   ready. #10779's description updated. The owner asked the maintainer on Discord whether #10784 goes into v27: if yes,
   mark it ready; if no, keep it a draft and bump its minimum updater version after the next release.
+- 2026-12-24, maintainer's answer on #10784 (Discord, via the owner): not needed for the alpha (non-breaking feature); not
+  opposed to the updater; will review it in depth, mainly for security. Stays a draft; bump the minimum updater version
+  once the release it ships in is known. Found by reading the code, not reproduced: the install root is the executable's
+  directory with no check that it holds only the app, so an app unpacked flat into e.g. ~/Downloads would have that whole
+  folder replaced and the previous copy deleted at the next start; `<install>.old` is also deleted at start whoever made
+  it. A guard is proposed to the owner, not started.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
