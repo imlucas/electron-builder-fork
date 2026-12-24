@@ -603,7 +603,9 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   directory with no check that it holds only the app, so an app unpacked flat into e.g. ~/Downloads would have that whole
   folder replaced and the previous copy deleted at the next start; `<install>.old` is also deleted at start whoever made
   it. Reproduced since with the PR's own functions. Guard approved by the owner and pushed (`d6940991b`,
-  e2e run 51664212051 passed, description updated); claim cleared. An adversarial security review of the PR (owner's request) is done: no remote or archive
+  e2e run 51664212051 passed, description updated); claim cleared. 
+  Owner's OK for the review findings below and for removing logging-only tests: #10784, #10734, #10778 and #10740 being
+  worked on by session_01TELpfLzvh9uXe12FzdpzGJ, 2026-12-24T20:54Z. An adversarial security review of the PR (owner's request) is done: no remote or archive
   escape found. To fix before the maintainer's review, once the owner agrees: tar.gz must sort last in latest-linux.yml
   (AppImage installs with electron-updater 6.6.2 and older take the first file), setuid chrome-sandbox installs, installs in a
   world-writable folder, archive modes ignore the umask, no fsync before the swap, no `size` in the feed entry, a root-owned
