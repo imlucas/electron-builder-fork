@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-24T20:26Z
+- Last updated: 2026-12-24T20:35Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -602,7 +602,8 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   once the release it ships in is known. Found by reading the code, not reproduced: the install root is the executable's
   directory with no check that it holds only the app, so an app unpacked flat into e.g. ~/Downloads would have that whole
   folder replaced and the previous copy deleted at the next start; `<install>.old` is also deleted at start whoever made
-  it. A guard is proposed to the owner, not started.
+  it. Reproduced since with the PR's own functions. Guard approved by the owner; #10784 being worked on by
+  session_01TELpfLzvh9uXe12FzdpzGJ, 2026-12-24T20:35Z. An adversarial security review of the PR (read-only, owner's request) runs too.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
