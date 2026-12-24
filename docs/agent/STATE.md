@@ -605,7 +605,9 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   it. Reproduced since with the PR's own functions. Guard approved by the owner; #10784 being worked on by
   session_01TELpfLzvh9uXe12FzdpzGJ, 2026-12-24T20:35Z. An adversarial security review of the PR (read-only, owner's request) runs too.
 - Poll 2026-12-24T20:46Z: maintainer merged #10736 (`5150d98f4`) and #10741 (`da2a9cc34`); no new conflicts. On #10777 he asks to
-  remove the tests: they only check logging. #10777 being worked on by session_01TELpfLzvh9uXe12FzdpzGJ, 2026-12-24T20:47Z (push exception (a)).
+  remove the tests: they only check logging. #10777 done (`fe1de5106`: test file removed, description updated),
+  claim cleared. Maintainer's rule: no unit tests that only check logging. Same pattern in #10734 (most of its tests), #10778
+  (three warning tests), #10775 (draft) and one test of #10740; the owner was asked whether to trim them before review.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
