@@ -1,0 +1,32 @@
+name: tmp-ci
+on:
+  push:
+    branches: [tmp/ci-msi-upgrade]
+permissions:
+  contents: read
+jobs:
+  msi:
+    name: MSI (${{ matrix.fix }})
+    strategy:
+      fail-fast: false
+      matrix:
+        fix: [none, property, setproperty]
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/pretest
+        with:
+          cache-key: v-42.4.0-windows-electron
+          cache-path: ~\AppData\Local\electron\Cache
+      - name: Apply the candidate fix
+        if: matrix.fix != 'none'
+        shell: bash
+        env:
+          FIX: ${{ matrix.fix }}
+        run: git apply --ignore-whitespace ".github/tmp/$FIX.patch" && git diff --stat
+      - run: pnpm ci:test
+        env:
+          TEST_FILES: msiInstall,msiexecHelperTest,installedFilesHelperTest

@@ -1,0 +1,19 @@
+diff --git a/packages/app-builder-lib/templates/msi/template.xml b/packages/app-builder-lib/templates/msi/template.xml
+index 009be3abe..914cc9608 100644
+--- a/packages/app-builder-lib/templates/msi/template.xml
++++ b/packages/app-builder-lib/templates/msi/template.xml
+@@ -21,6 +21,14 @@
+     <Property Id="WixAppFolder" Value="WixPerUserFolder"/>
+     <Property Id="DISABLEADVTSHORTCUTS" Value="1"/>
+ 
++    <!--
++    Always install every file, whatever version is there (a). With the default (omus), an upgrade does not install a file whose installed version is
++    higher, and then removes that file with the old product: it is missing although the upgrade succeeds, e.g. dxil.dll between Electron 41 and 42.
++    REINSTALLMODE on the command line wins.
++    Set by an action and not in the Property table, which Windows Installer validation warns about (ICE40). NOT Installed: the defaults of a repair stay.
++    -->
++    <SetProperty Id="REINSTALLMODE" Value="amus" Before="CostInitialize" Sequence="both">NOT Installed AND NOT REINSTALLMODE</SetProperty>
++
+     <!--
+     The install directory on the command line: msiexec /i app.msi INSTALLDIR="an absolute path". APPLICATIONFOLDER, the id of the directory, works too; INSTALLDIR wins.
+     Both are secure properties, so they also reach the elevated part of an installation that a non-administrator starts.
