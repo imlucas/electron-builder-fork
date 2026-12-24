@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-24T21:47Z
+- Last updated: 2026-12-24T22:47Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -614,6 +614,7 @@ Adversarial security review done and all listed findings
 - Poll 2026-12-24T21:46Z: maintainer approved the CI of #10777; Test in progress. One title check there is a cancelled duplicate, the
   rerun passed. No local run has written here since 2026-12-23T03:07Z, though several upstream events followed: the
   owner's computer may be asleep.
+- Poll 2026-12-24T22:46Z: #10777 Test passed; waiting on the maintainer's review. Nothing else changed.
 - Poll 2026-12-24T20:46Z: maintainer merged #10736 (`5150d98f4`) and #10741 (`da2a9cc34`); no new conflicts. On #10777 he asks to
   remove the tests: they only check logging. #10777 done (`fe1de5106`: test file removed, description updated),
   claim cleared. Maintainer's rule: no unit tests that only check logging. Same pattern in #10734 (most of its tests), #10778
