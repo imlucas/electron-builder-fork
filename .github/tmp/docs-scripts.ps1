@@ -17,7 +17,7 @@ function Build($arch, $targets) {
   $dir = Join-Path $work "app-$arch"; New-Item -ItemType Directory $dir | Out-Null
   '{"name":"eb-docs-app","version":"1.2.3","description":"docs check","author":"Test","main":"index.js"}' | Set-Content "$dir/package.json"
   'require("electron").app.quit()' | Set-Content "$dir/index.js"
-  @{ appId = "org.example.eb-docs-app"; productName = $name; electronVersion = "42.4.0"; compression = "store"; npmRebuild = $false
+  @{ appId = "org.example.eb-docs-app"; productName = $name; electronVersion = "42.4.0"; compression = "store"; nativeModules = @{ npmRebuild = $false }
      win = @{ target = $targets }; nsis = @{ guid = $guid; oneClick = $true; perMachine = $true }
      msiWrapped = @{ perMachine = $true; wrappedInstallerArgs = "/S"; artifactName = '${productName} Setup ${version}.${ext}' } } | ConvertTo-Json -Depth 6 | Set-Content "$dir/builder.json"
   node "$repo/packages/electron-builder/cli.js" --win "--$arch" --projectDir $dir --config "$dir/builder.json" --publish never | Out-Host
