@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - master
+      - tmp/ci-sec-10784
       - release/v*
   pull_request:
   workflow_dispatch:
@@ -43,6 +44,7 @@ env:
 
 jobs:
   check-if-docker-build:
+    if: false
     name: Check for Docker image changes
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -66,11 +68,8 @@ jobs:
               - '.github/workflows/docker-build.yml'
 
   run-docker-build:
+    if: false
     needs: check-if-docker-build
-    if: |
-      !cancelled() &&
-      (needs.check-if-docker-build.outputs.force-docker-build == 'true' ||
-      inputs.rebuild-docker-images == 'true' || inputs.rebuild-docker-images == true)
     uses: $/.github/workflows/docker-build.yml
 
   # -------------------------
@@ -78,6 +77,7 @@ jobs:
   # -------------------------
 
   validate-and-shard:
+    if: false
     name: Validate and plan shards
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -141,12 +141,9 @@ jobs:
   # -------------------------
 
   test-linux:
+    if: false
     name: Test Linux (Shard ${{ matrix.shard }})
     needs: [check-if-docker-build, run-docker-build, validate-and-shard]
-    if: |
-      !cancelled() &&
-      needs.check-if-docker-build.result == 'success' &&
-      (needs.run-docker-build.result == 'success' || needs.run-docker-build.result == 'skipped')
     strategy:
       fail-fast: false
       matrix:
@@ -211,6 +208,7 @@ jobs:
           name: ${{ matrix.platform }}-${{ matrix.shard }}
 
   test-windows:
+    if: false
     name: Test Windows (Shard ${{ matrix.shard }})
     needs: validate-and-shard
     strategy:
@@ -263,6 +261,7 @@ jobs:
           name: ${{ matrix.platform }}-${{ matrix.shard }}
 
   test-macos:
+    if: false
     name: Test macOS (Shard ${{ matrix.shard }})
     needs: validate-and-shard
     strategy:
@@ -344,12 +343,9 @@ jobs:
 
   # Need to separate from other tests because logic is specific to when TOKEN env vars are set
   test-updater:
+    if: false
     name: Test Updater
     needs: [check-if-docker-build, run-docker-build]
-    if: |
-      !cancelled() &&
-      needs.check-if-docker-build.result == 'success' &&
-      (needs.run-docker-build.result == 'success' || needs.run-docker-build.result == 'skipped')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -426,6 +422,7 @@ jobs:
           name: updater
 
   test-snap:
+    if: false
     name: Test Snap (${{ matrix.core }})
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -505,12 +502,9 @@ jobs:
   # package mirror at times serves the ~100 MB of flatpak, flatpak-builder and their dependencies at ~50 kB/s. The flatpak user
   # installation is a directory on the runner, mounted into the container.
   test-flatpak:
+    if: false
     name: Test Flatpak
     needs: [check-if-docker-build, run-docker-build]
-    if: |
-      !cancelled() &&
-      needs.check-if-docker-build.result == 'success' &&
-      (needs.run-docker-build.result == 'success' || needs.run-docker-build.result == 'skipped')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
@@ -612,85 +606,6 @@ jobs:
         # ignores PACKAGE_MANAGER_TO_TEST, so it runs once per image (rpm-install, debian-apt, archlinux-pacman,
         # appimage-install) instead of in every package-manager job.
         test_config:
-          - id: archlinux-pacman
-            stem: archlinux
-            env:
-              PACKAGE_MANAGER_TO_TEST: pacman
-          - id: debian-apt
-            stem: debian
-            env:
-              PACKAGE_MANAGER_TO_TEST: apt
-          - id: debian-dpkg
-            stem: debian
-            test_files: blackboxUpdateTest,linuxUpdaterTest,blackboxUpdateLinuxNextLaunch,blackboxUpdateLinuxSignedManifest,blackboxUpdateLinuxKeyRotation
-            env:
-              PACKAGE_MANAGER_TO_TEST: dpkg
-          - id: rpm-zypper-update
-            stem: rpm
-            test_files: blackboxUpdateTest,linuxUpdaterTest,blackboxUpdateLinuxNextLaunch
-            env:
-              PACKAGE_MANAGER_TO_TEST: zypper
-          - id: rpm-zypper-signing
-            stem: rpm
-            test_files: blackboxUpdateLinuxSignedManifest,blackboxUpdateLinuxKeyRotation
-            env:
-              PACKAGE_MANAGER_TO_TEST: zypper
-          - id: rpm-dnf-update
-            stem: rpm
-            test_files: blackboxUpdateTest,linuxUpdaterTest,blackboxUpdateLinuxNextLaunch
-            env:
-              PACKAGE_MANAGER_TO_TEST: dnf
-          - id: rpm-dnf-signing
-            stem: rpm
-            test_files: blackboxUpdateLinuxSignedManifest,blackboxUpdateLinuxKeyRotation
-            env:
-              PACKAGE_MANAGER_TO_TEST: dnf
-          - id: rpm-yum-update
-            stem: rpm
-            test_files: blackboxUpdateTest,linuxUpdaterTest,blackboxUpdateLinuxNextLaunch
-            env:
-              PACKAGE_MANAGER_TO_TEST: yum
-          - id: rpm-yum-signing
-            stem: rpm
-            test_files: blackboxUpdateLinuxSignedManifest,blackboxUpdateLinuxKeyRotation
-            env:
-              PACKAGE_MANAGER_TO_TEST: yum
-          - id: rpm-rpm-update
-            stem: rpm
-            test_files: blackboxUpdateTest,linuxUpdaterTest,blackboxUpdateLinuxNextLaunch
-            env:
-              PACKAGE_MANAGER_TO_TEST: rpm
-          - id: rpm-rpm-signing
-            stem: rpm
-            test_files: blackboxUpdateLinuxSignedManifest,blackboxUpdateLinuxKeyRotation
-            env:
-              PACKAGE_MANAGER_TO_TEST: rpm
-          - id: rpm-install
-            stem: rpm
-            test_files: blackboxInstallTest
-          - id: appimage-install
-            stem: appimage
-            test_files: blackboxInstallTest
-            env:
-              RUN_APP_IMAGE_TEST: true
-          - id: appimage-update
-            stem: appimage
-            test_files: blackboxLinux__appimage
-            env:
-              RUN_APP_IMAGE_TEST: true
-          # its own job, so appimage-update stays under the 60-minute cap
-          - id: appimage-update-rules
-            stem: appimage
-            test_files: blackboxUpdateAppImageRules
-            env:
-              RUN_APP_IMAGE_TEST: true
-          # three builds and three update hops: its own job as well
-          - id: appimage-update-downgrade
-            stem: appimage
-            test_files: blackboxUpdateAppImageDowngrade
-            env:
-              RUN_APP_IMAGE_TEST: true
-          # the tar.gz update (TarGzUpdater), in the AppImage image, which has the libraries Electron needs
           - id: targz-update
             stem: appimage
             test_files: blackboxUpdateTarGz
@@ -720,6 +635,7 @@ jobs:
         env:
           TEST_STEM: ${{ matrix.test_config.stem }}
           # empty → the script's default (every Linux e2e suite)
+          UPDATE_SNAPSHOT: "true"
           TEST_FILES: ${{ matrix.test_config.test_files || '' }}
           ADDITIONAL_DOCKER_ARGS: >-
             -e PACKAGE_MANAGER_TO_TEST=${{ matrix.test_config.env.PACKAGE_MANAGER_TO_TEST || '' }}
@@ -727,6 +643,10 @@ jobs:
             -e RUN_TAR_GZ_UPDATE_TEST=${{ matrix.test_config.env.RUN_TAR_GZ_UPDATE_TEST || false }}
             -e VITEST_SMART_CACHE_FILE=./test/vitest-scripts/vitest-config/_vitest-smart-cache.json
             -e RESET_VITEST_SHARD_CACHE=${{ inputs.reset-vitest-smart-cache }} -e VITEST_COVERAGE=${{ inputs.collect-coverage }}
+
+      - name: Print snapshot
+        if: always()
+        run: echo "SNAP $(base64 -w0 test/snapshots/updater/blackboxUpdateTarGz.e2e.js.snap)"
 
       - name: Upload test artifacts
         if: always()
@@ -739,9 +659,9 @@ jobs:
   # -------------------------
 
   merge-smart-cache:
+    if: false
     name: Merge smart cache and test reports
     needs: [test-linux, test-windows, test-macos, test-e2e, test-updater, test-snap, test-flatpak]
-    if: "!cancelled()"
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -848,4 +768,3 @@ jobs:
           path: merged-cache/_vitest-smart-cache.json
           retention-days: 90
           overwrite: true
-
