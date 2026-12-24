@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-24T20:51Z
+- Last updated: 2026-12-24T21:28Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -604,12 +604,11 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
   folder replaced and the previous copy deleted at the next start; `<install>.old` is also deleted at start whoever made
   it. Reproduced since with the PR's own functions. Guard approved by the owner and pushed (`d6940991b`,
   e2e run 51664212051 passed, description updated); claim cleared. 
-  Owner's OK for the review findings below and for removing logging-only tests: #10784, #10734, #10778 and #10740 being
-  worked on by session_01TELpfLzvh9uXe12FzdpzGJ, 2026-12-24T20:54Z. An adversarial security review of the PR (owner's request) is done: no remote or archive
-  escape found. To fix before the maintainer's review, once the owner agrees: tar.gz must sort last in latest-linux.yml
-  (AppImage installs with electron-updater 6.6.2 and older take the first file), setuid chrome-sandbox installs, installs in a
-  world-writable folder, archive modes ignore the umask, no fsync before the swap, no `size` in the feed entry, a root-owned
-  previous version, no relaunch on exit 4/5, no ELF/arch check, GNU long link + long name, double close.
+Adversarial security review done and all listed findings
+  fixed in #10784 (feed order, shared folders, other users' installs, chrome-sandbox, modes, sync, size, relaunch, arch, depth,
+  GNU names); fork e2e run 51669142576 passed; what is left is listed in the PR description. Logging-only tests removed from
+  #10734 (`1e2c1cc0b`), #10778 (`5798acb0a`) and #10740 (`7ca79ee5a`), descriptions updated. All claims cleared.
+  Next: the owner answers the maintainer on Discord about #10784 (stays a draft, not for the alpha).
 - Poll 2026-12-24T20:46Z: maintainer merged #10736 (`5150d98f4`) and #10741 (`da2a9cc34`); no new conflicts. On #10777 he asks to
   remove the tests: they only check logging. #10777 done (`fe1de5106`: test file removed, description updated),
   claim cleared. Maintainer's rule: no unit tests that only check logging. Same pattern in #10734 (most of its tests), #10778
