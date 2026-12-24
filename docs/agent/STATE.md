@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-24T22:47Z
+- Last updated: 2026-12-24T22:59Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -375,6 +375,19 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
   directory; assisted scope limit documented). Windows fork CI passed. Verified ready, but stays a draft until #10735 and
   #10738 merge.
 - Being worked on by: nobody (2026-12-23T02:40Z)
+
+### #10777 — `fix/pkg-warn-unsigned-notarize`
+
+- Head: `fe1de5106` (test file removed at the maintainer's request, 2026-12-24; see "Fleet work 2026-12-17")
+- Status: ready for review, mergeable (state `unstable` only because `faraday/cage` is still running)
+- Waiting on: maintainer review. The owner's reply to his logging-tests nit was posted 2026-12-24T21:31Z.
+- Being worked on by: nobody (2026-12-24T22:59Z)
+- Notification 2026-12-24 (local run, handled about 22:59Z): "checks failed on fe1de51 (Validate pull request title)". It
+  is the cancelled superseded duplicate (21:39:35Z); its rerun (21:39:38Z) succeeded. Of 53 check-runs every other one
+  passed (all `Test` Linux, macOS and Windows shards, `Test Updater`, Flatpak, Snap, the Linux updater e2e jobs, Socket
+  Security) except `run-docker-build` (skipped) and `faraday/cage` (in progress). No reviews, no review comments; the
+  comments are changeset-bot, the maintainer's nit (20:45Z) and the owner's reply (21:31Z), all already recorded.
+  Nothing to do.
 
 ### Closed
 
