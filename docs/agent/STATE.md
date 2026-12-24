@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-24T20:00Z
+- Last updated: 2026-12-24T20:25Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -152,7 +152,7 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
 - Waiting on: the maintainer's answer to the owner's comment of 2026-12-12 about how to refresh snapshot-wide changes. 60
   snapshot files are refreshed on the branch. One Linux shard failed on the fork in `files.e2e` "extraResources on Windows";
   unknown whether flaky.
-- Next action: whichever of #10733 and #10744 merges second needs a snapshot refresh. Checked 2026-12-15: merged locally
+- Snapshot refresh after #10744 done 2026-12-24 (`e8156e6dc`), status ready. Earlier note: whichever of #10733 and #10744 merges second needs a snapshot refresh. Checked 2026-12-15: merged locally
   with master `9aa5f2d03`, compiles, 261 unit tests pass; Windows and macOS end-to-end suites not run against the new master.
 - Maintainer question, 2026-12-16 in the chat: why do some snapshots drop `"isAdminRightsRequired": true` from
   `updateInfo`, which looked out of scope. Owner's answer, sent the same day: a side effect limited to the `.exe.blockmap`
@@ -592,7 +592,11 @@ Known nits on all fleet PRs: the descriptions end with a different footer than t
 - Poll 2026-12-23T21:46Z: #10781 Test passed. #10732's new head is mergeable, its runs action_required. Nothing else changed.
 - 2026-12-24T20:00Z, owner's decisions: #10777, #10778, #10779 and #10733 go to ready; #10740 keeps exit 740 with
   `allowElevation: false` (confirmed). #10733 first needs a master merge and new snapshots, because #10744 merged first and
-  added Windows snapshots without `blockMapSha512`. #10733 being worked on by session_01TELpfLzvh9uXe12FzdpzGJ, 2026-12-24T20:00Z.
+  added Windows snapshots without `blockMapSha512`. #10733 done, claim cleared:
+  head `e8156e6dc` (master `ffa3f15b6` merged without conflicts; blackboxNsisDowngrade and blackboxNsisPerMachine snapshots
+  regenerated on Windows, confirm run 51659768572 passed; 196 unit tests and ci:validate pass on Linux). All four are
+  ready. #10779's description updated. The owner asked the maintainer on Discord whether #10784 goes into v27: if yes,
+  mark it ready; if no, keep it a draft and bump its minimum updater version after the next release.
 
 ### #10758 — Proposal: test pkg, MSI and NSIS installs the way MDM tools run them
 
