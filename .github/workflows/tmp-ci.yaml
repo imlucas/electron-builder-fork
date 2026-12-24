@@ -1,0 +1,31 @@
+name: tmp-ci
+on:
+  push:
+    branches: [tmp/ci-rpm-link]
+permissions:
+  contents: read
+jobs:
+  rpm:
+    name: rpm e2e (${{ matrix.pm }})
+    strategy:
+      fail-fast: false
+      matrix:
+        pm: [zypper, dnf, yum, rpm]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/pretest
+        with:
+          cache-key: v-42.4.0-linux-e2e-electron
+          cache-path: ~/.cache/electron
+      - run: ./test/src/updater/test-specific-platforms.sh rpm build
+      - run: ./test/src/updater/test-specific-platforms.sh rpm run
+        env:
+          TEST_FILES: blackboxUpdateTest,linuxUpdaterTest,blackboxUpdateLinuxNextLaunch
+          ADDITIONAL_DOCKER_ARGS: >-
+            -e PACKAGE_MANAGER_TO_TEST=${{ matrix.pm }}
+            -e RUN_APP_IMAGE_TEST=false
+            -e VITEST_SMART_CACHE_FILE=./test/vitest-scripts/vitest-config/_vitest-smart-cache.json
