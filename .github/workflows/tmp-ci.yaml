@@ -1,0 +1,47 @@
+name: tmp-ci
+on:
+  push:
+    branches: [tmp/ci-docs-platforms]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/pretest
+        with:
+          cache-key: v-42.4.0-windows-electron
+          cache-path: ~\AppData\Local\electron\Cache
+      - name: Process query of the troubleshooting page
+        shell: powershell
+        run: |
+          $dir = "$env:LOCALAPPDATA\Programs\MyApp"; New-Item -ItemType Directory -Force $dir | Out-Null
+          Copy-Item "$env:WINDIR\System32\ping.exe" "$dir\helper.exe"
+          $p = Start-Process "$dir\helper.exe" -ArgumentList "-n 60 127.0.0.1" -PassThru
+          Start-Sleep 2
+          Get-CimInstance Win32_Process | Where-Object { $_.Path -like "$env:LOCALAPPDATA\Programs\MyApp\*" } | Select-Object ProcessId, Name, Path | Format-List
+          Stop-Process $p.Id -Force
+      - name: Deep links and file associations
+        shell: pwsh
+        run: ./.github/tmp/links-windows-check.ps1
+  macos:
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - run: |
+          codesign -d -r- /System/Applications/Calculator.app
+          codesign --verify --deep --strict --verbose=2 /System/Applications/Calculator.app
+          xcrun notarytool history --help | grep -E -- '--key|--issuer|USAGE'
+          xcrun notarytool log --help | grep -E -- '--key|--issuer|USAGE|submission-id'
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 .github/tmp/links.py
