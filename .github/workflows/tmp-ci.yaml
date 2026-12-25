@@ -1,0 +1,33 @@
+name: tmp-ci
+on:
+  push:
+    branches: [tmp/ci-files]
+permissions:
+  contents: read
+jobs:
+  files:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            cache: ~\AppData\Local\electron\Cache
+          - os: macos-26
+            cache: ~/Library/Caches/electron
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/pretest
+        with:
+          cache-key: v-42.4.0-tmp-files
+          cache-path: ${{ matrix.cache }}
+      - name: Real builds
+        run: node .github/tmp/check.cjs
+      - name: Tests
+        if: always()
+        run: pnpm ci:test
+        env:
+          TEST_FILES: fileOptionsTest,filterTest,filesTest,ignoreTest,globTest,BuildTest,dependencyNameContainmentTest,configurationValidationTest
