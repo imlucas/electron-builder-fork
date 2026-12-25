@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-25T13:47Z
+- Last updated: 2026-12-25T13:53Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -388,6 +388,19 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
   Security) except `run-docker-build` (skipped) and `faraday/cage` (in progress). No reviews, no review comments; the
   comments are changeset-bot, the maintainer's nit (20:45Z) and the owner's reply (21:31Z), all already recorded.
   Nothing to do.
+
+### #10778 — `fix/pkg-scripts-registered-once`
+
+- Head: `5798acb0a` (logging-only tests removed, 2026-12-24)
+- Status: ready for review, mergeable (state `unstable` only because `faraday/cage` is still running)
+- Waiting on: maintainer review. The owner's comment (2026-12-24T21:31Z) notes it has not run through a real `pkgbuild`
+  and Installer on macOS.
+- Next action: none until review.
+- Being worked on by: nobody (2026-12-25T13:53Z)
+- Notification 2026-12-25 (local run, handled about 13:53Z): "checks failed on 5798acb (Validate pull request title)". It
+  is the cancelled superseded duplicate (13:03:27Z); its rerun (13:03:30Z) succeeded. The maintainer approved the runs:
+  of 52 check-runs, 49 passed (all 42 `Test` jobs), `run-docker-build` skipped, `faraday/cage` in progress since
+  2026-12-24. No reviews, no review comments; comments are changeset-bot and the owner's of 2026-12-24. Nothing to do.
 
 ### Closed
 
