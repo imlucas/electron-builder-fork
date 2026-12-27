@@ -3,7 +3,7 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-27T20:47Z
+- Last updated: 2026-12-27T20:51Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
@@ -642,7 +642,7 @@ Adversarial security review done and all listed findings
   owner's computer may be asleep.
 - Poll 2026-12-24T22:46Z: #10777 Test passed; waiting on the maintainer's review. Nothing else changed.
 - Poll 2026-12-25T13:47Z: maintainer approved and merged #10777 (`449694427`), which closed #10764. CI approved on #10740, #10778 and #10836: Test passed on #10778 and #10836 (still a draft), still running on #10740. No comments, no new conflicts. 2026-12-25T14:47Z: #10740 passed too. Poll 2026-12-25T18:47Z: maintainer merged his #10799 (`94f560673`, staging percentage strings), no conflicts with our open PRs; CI approved on #10828, running. 2026-12-25T19:47Z: #10828 passed.
-- Poll 2026-12-27T20:47Z: maintainer merged #10808, #10819, #10820, #10821. #10827 Test passed. On #10775 he asks for `log.once` and no tests for a logging-only change. #10732 and #10743 conflict with master. #10775, #10732 and #10743 are being worked on by session_01TELpfLzvh9uXe12FzdpzGJ, 2026-12-27T20:47Z.
+- Poll 2026-12-27T20:47Z: maintainer merged #10808, #10819, #10820, #10821. #10827 Test passed. On #10775 he asks for `log.once` and no tests for a logging-only change. #10732 and #10743 conflict with master. #10775, #10732 and #10743 are being worked on by session_01TELpfLzvh9uXe12FzdpzGJ, 2026-12-27T20:47Z. 2026-12-27T20:51Z: done and pushed, claims cleared: #10775 b9b4d636a (test removed; log.once does not exist on release/v26, reply to the maintainer needs the owner's OK), #10732 e17e2ec4b and #10743 0cb282668 (master merged).
 - 2026-12-24, owner asked what is missing for MDM: a 16-agent review found 70 gaps (report given to the owner). First in line:
   rpm upgrades remove /usr/bin/<app>, MSI upgrades (running app, files whose version goes down), NSIS silent install exits 0
   without the app, NSIS updater running inside MSI/MSIX installs, install at next launch ignoring the rollout, and corrections
