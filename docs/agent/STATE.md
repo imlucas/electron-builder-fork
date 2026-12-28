@@ -3,13 +3,14 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-28T18:48Z
+- Last updated: 2026-12-28T19:54Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
 Verify heads on GitHub before relying on them.
 
-Being worked on by session_01TELpfLzvh9uXe12FzdpzGJ, 2026-12-28T18:48Z: merging master `1b5f9343f` (#10811, #10812) into #10732, #10733, #10740, #10743, #10778 and #10836.
+- 2026-12-28T19:54Z: maintainer merged #10811 and #10812 (master `1b5f9343f`, 18:34Z). Master merged into the six PRs that then conflicted: #10732 `fe4459317`, #10733 `1c1576dd8`, #10740 `13054d307`, #10743 `72d785afb`, #10778 `b520e95e2`, #10836 `7d19791ed`. Conflicts were docs, plus one import line in `pkg.ts` (#10778). Compile, validate and related tests passed. Migration links now use the `./v27-x.md#anchor` form. Compile rewrites one key order in `scheme.json` on master too: do not commit it. Branches free.
+
 
 ## How sessions share this file
 
