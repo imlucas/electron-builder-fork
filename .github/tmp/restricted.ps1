@@ -38,6 +38,8 @@ icacls $root /grant "ebstd:(OI)(CI)M" /T /Q | Out-Null
 $keep = Start-Process powershell -Credential $cred -LoadUserProfile -WorkingDirectory $root -PassThru -ArgumentList "-NoProfile", "-Command", "Start-Sleep 3000"
 Start-Sleep 8
 $sid = (Get-LocalUser ebstd).SID.Value
+# Windows Server blocks installs of standard users by default
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer" /v DisableMSI /t REG_DWORD /d 0 /f | Out-Null
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer" /v AlwaysInstallElevated /t REG_DWORD /d 1 /f | Out-Null
 reg add "HKU\$sid\SOFTWARE\Policies\Microsoft\Windows\Installer" /v AlwaysInstallElevated /t REG_DWORD /d 1 /f | Out-Null
 
@@ -46,7 +48,7 @@ function Msi([string]$who, [string]$log, [string]$arguments) {
   $a = "$arguments /l*v `"$root\logs\$log.log`""
   $p = if ($who -eq "uac") { Start-Process msiexec.exe -Credential $credAdm -LoadUserProfile -WorkingDirectory $root -PassThru -ArgumentList $a } elseif ($who -eq "std") { Start-Process msiexec.exe -Credential $cred -LoadUserProfile -WorkingDirectory $root -PassThru -ArgumentList $a } else { Start-Process msiexec.exe -PassThru -ArgumentList $a }
   $null = $p.Handle
-  if (-not $p.WaitForExit(240000)) { $p.Kill(); return "timeout" }
+  if (-not $p.WaitForExit(90000)) { $p.Kill(); return "timeout" }
   return $p.ExitCode
 }
 function Where-Installed($v) {
@@ -68,10 +70,7 @@ foreach ($v in $variants) {
   $c = Msi "std" "$v-fresh" "/i `"$m1`" /qn /norestart INSTALLDIR=`"$custom`""
   $results += [pscustomobject]@{ template = $v; case = "standard user, first install, INSTALLDIR"; exit = $c; installed = Where-Installed $v; note = Restricted "$v-fresh" }
   Remove-App $v
-  $c = Msi "uac" "$v-uacfresh" "/i `"$m1`" /qr /norestart INSTALLDIR=`"$custom`""
-  $results += [pscustomobject]@{ template = $v; case = "UAC-elevated administrator, first install /qr, INSTALLDIR"; exit = $c; installed = Where-Installed $v; note = Restricted "$v-uacfresh" }
-  Remove-App $v
-  foreach ($case in @(@("uac", "/qr"), @("uac", "/qb"), @("std", "/qn"), @("std", "/qr"), @("admin", "/qn"), @("admin", "/qr"))) {
+  foreach ($case in @(@("std", "/qn"), @("std", "/qr"))) {
     $who, $ui = $case; $n = "$v-$who-$($ui.Substring(1))"
     $c1 = Msi "admin" "$n-1" "/i `"$m1`" /qn /norestart INSTALLDIR=`"$custom`""
     $before = Where-Installed $v
@@ -86,6 +85,6 @@ foreach ($v in $variants) {
   Remove-App $v
 }
 $results | ForEach-Object { "RESULT | $($_.template) | $($_.case) | exit $($_.exit) | $($_.installed) | $($_.note)" } | Write-Host
-foreach ($l in "pr-std-qn-2", "pr-std-qr-2", "pr-uac-qr-2") { "==== $l"; Get-Content "$root\logs\$l.log" | Select-String "RestrictedUserControl|disallowed|AlwaysInstallElevated|SetRemembered|APPLICATIONFOLDER property|REMEMBEREDINSTALLDIR|Privileged|elevated" | Select-Object -First 40 | ForEach-Object { $_.Line } | Write-Host }
+foreach ($l in "pr-fresh", "pr-std-qn-2", "hklm-std-qn-2", "hklm-std-qr-2", "base-std-qr-2") { "==== $l"; Get-Content "$root\logs\$l.log" | Select-String "RestrictedUserControl|disallowed|AlwaysInstallElevated|SetRemembered|APPLICATIONFOLDER property|REMEMBEREDINSTALLDIR|Privileged|elevated" | Select-Object -First 40 | ForEach-Object { $_.Line } | Write-Host }
 Stop-Process -Id $keep.Id -Force -ErrorAction SilentlyContinue
 Remove-LocalUser ebstd; Remove-LocalUser ebadm
