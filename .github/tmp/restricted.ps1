@@ -7,8 +7,6 @@ Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Syste
 # one app per template variant, two versions each
 $app = "$root\app"; New-Item -ItemType Directory -Force $app | Out-Null
 Set-Content "$app\main.js" "require('electron').app.quit()"
-$electron = (Get-Content "$repo\package.json" -Raw | Select-String '"electron":\s*"([^"]+)"').Matches.Groups[1].Value
-if (-not $electron) { $electron = "42.4.0" }
 $variants = "pr", "base", "hklm"
 $first = $true
 foreach ($v in $variants) {
@@ -29,6 +27,13 @@ $sec = ConvertTo-SecureString $pw -AsPlainText -Force
 New-LocalUser ebstd -Password $sec -PasswordNeverExpires | Out-Null
 Add-LocalGroupMember -Group "Users" -Member ebstd -ErrorAction SilentlyContinue
 $cred = New-Object PSCredential("$env:COMPUTERNAME\ebstd", $sec)
+# an administrator whose processes start with a filtered token (UAC on, consent without a prompt)
+New-LocalUser ebadm -Password $sec -PasswordNeverExpires | Out-Null
+Add-LocalGroupMember -Group "Administrators" -Member ebadm
+$credAdm = New-Object PSCredential("$env:COMPUTERNAME\ebadm", $sec)
+icacls $root /grant "ebadm:(OI)(CI)M" /T /Q | Out-Null
+Start-Process powershell -Credential $credAdm -LoadUserProfile -WorkingDirectory $root -Wait -ArgumentList "-NoProfile", "-Command", "whoami /groups | Out-File $root\logs\adm-token.txt"
+Get-Content "$root\logs\adm-token.txt" | Select-String "Mandatory|S-1-5-32-544" | ForEach-Object { $_.Line } | Write-Host
 icacls $root /grant "ebstd:(OI)(CI)M" /T /Q | Out-Null
 $keep = Start-Process powershell -Credential $cred -LoadUserProfile -WorkingDirectory $root -PassThru -ArgumentList "-NoProfile", "-Command", "Start-Sleep 3000"
 Start-Sleep 8
@@ -39,7 +44,7 @@ reg add "HKU\$sid\SOFTWARE\Policies\Microsoft\Windows\Installer" /v AlwaysInstal
 $results = @()
 function Msi([string]$who, [string]$log, [string]$arguments) {
   $a = "$arguments /l*v `"$root\logs\$log.log`""
-  $p = if ($who -eq "std") { Start-Process msiexec.exe -Credential $cred -LoadUserProfile -WorkingDirectory $root -PassThru -ArgumentList $a } else { Start-Process msiexec.exe -PassThru -ArgumentList $a }
+  $p = if ($who -eq "uac") { Start-Process msiexec.exe -Credential $credAdm -LoadUserProfile -WorkingDirectory $root -PassThru -ArgumentList $a } elseif ($who -eq "std") { Start-Process msiexec.exe -Credential $cred -LoadUserProfile -WorkingDirectory $root -PassThru -ArgumentList $a } else { Start-Process msiexec.exe -PassThru -ArgumentList $a }
   $null = $p.Handle
   if (-not $p.WaitForExit(240000)) { $p.Kill(); return "timeout" }
   return $p.ExitCode
@@ -63,7 +68,10 @@ foreach ($v in $variants) {
   $c = Msi "std" "$v-fresh" "/i `"$m1`" /qn /norestart INSTALLDIR=`"$custom`""
   $results += [pscustomobject]@{ template = $v; case = "standard user, first install, INSTALLDIR"; exit = $c; installed = Where-Installed $v; note = Restricted "$v-fresh" }
   Remove-App $v
-  foreach ($case in @(@("std", "/qn"), @("std", "/qr"), @("admin", "/qn"), @("admin", "/qr"))) {
+  $c = Msi "uac" "$v-uacfresh" "/i `"$m1`" /qr /norestart INSTALLDIR=`"$custom`""
+  $results += [pscustomobject]@{ template = $v; case = "UAC-elevated administrator, first install /qr, INSTALLDIR"; exit = $c; installed = Where-Installed $v; note = Restricted "$v-uacfresh" }
+  Remove-App $v
+  foreach ($case in @(@("uac", "/qr"), @("uac", "/qb"), @("std", "/qn"), @("std", "/qr"), @("admin", "/qn"), @("admin", "/qr"))) {
     $who, $ui = $case; $n = "$v-$who-$($ui.Substring(1))"
     $c1 = Msi "admin" "$n-1" "/i `"$m1`" /qn /norestart INSTALLDIR=`"$custom`""
     $before = Where-Installed $v
@@ -76,9 +84,8 @@ foreach ($v in $variants) {
   $c2 = Msi "std" "$v-inject-2" "/i `"$m2`" /qn /norestart REMEMBEREDINSTALLDIRMACHINE=`"$custom`""
   $results += [pscustomobject]@{ template = $v; case = "std passes REMEMBEREDINSTALLDIRMACHINE, installed in default"; exit = "$c1/$c2"; installed = Where-Installed $v; note = Restricted "$v-inject-2" }
   Remove-App $v
-  # a directory of the user's own HKCU
 }
 $results | ForEach-Object { "RESULT | $($_.template) | $($_.case) | exit $($_.exit) | $($_.installed) | $($_.note)" } | Write-Host
-Get-Content "$root\logs\pr-std-qn-2.log" | Select-String "RestrictedUserControl|disallowed|AlwaysInstallElevated|SetRemembered|APPLICATIONFOLDER property|REMEMBEREDINSTALLDIR|Privileged|elevated" | Select-Object -First 40 | ForEach-Object { $_.Line } | Write-Host
+foreach ($l in "pr-std-qn-2", "pr-std-qr-2", "pr-uac-qr-2") { "==== $l"; Get-Content "$root\logs\$l.log" | Select-String "RestrictedUserControl|disallowed|AlwaysInstallElevated|SetRemembered|APPLICATIONFOLDER property|REMEMBEREDINSTALLDIR|Privileged|elevated" | Select-Object -First 40 | ForEach-Object { $_.Line } | Write-Host }
 Stop-Process -Id $keep.Id -Force -ErrorAction SilentlyContinue
-Remove-LocalUser ebstd
+Remove-LocalUser ebstd; Remove-LocalUser ebadm
