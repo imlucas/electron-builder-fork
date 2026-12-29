@@ -3,11 +3,13 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-28T20:49Z
+- Last updated: 2026-12-29T01:47Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
 Verify heads on GitHub before relying on them.
+
+- 2026-12-29T01:47Z: maintainer merged #10814, #10815, #10816 and #10825 (master `b186b2fc4`, 2026-12-29T00:56Z). A local merge of every open PR shows no conflicts, except #10810 (the maintainer's own, `msi.md`, known).
 
 - 2026-12-28T20:49Z: review-bot fixes pushed with the owner's yes: #10740 `31f665803`, #10836 `ee1d8cf5e` (now ready), #10734 `0cfd90456`, #10731 `c5d199dbb`, #10784 `eca9ee13c` (default range `>=7` now enables tarGzAutoUpdate; the build checks the app's electron-updater >= 7.0.0-alpha.18), #10785 `47fc1cc49`, #10830 `7e6e24d14`, #10732 `f8e2b227e`, #10775 `def4de860`. New: #10845, v26 backport draft of #10836 (`d175e832f`). #10782 unchanged: the shared `programFiles()` name with #10781 is fixed in whichever merges second. #10773 waits for #10810. Correction: a declined UAC prompt already exited 1223 before #10740's fix (UAC plugin; Windows 11 check of 2026-12-13); the line is now explicit.
 - 2026-12-28T20:49Z: the maintainer asked for a review of #10810. Tested on Windows (fork runs 52376951155, 52380990745, branch `tmp/ci-pr10810`). Draft review is with the owner, not posted. Branches free.
