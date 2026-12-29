@@ -3,11 +3,13 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-29T01:47Z
+- Last updated: 2026-12-29T04:47Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
 Verify heads on GitHub before relying on them.
+
+- 2026-12-29T04:47Z: maintainer approved and merged #10832 (master `5fab9aedc`). CI approved on #10733, #10778, #10834 and #10835: #10834 passed, the others were running.
 
 - 2026-12-29T01:47Z: maintainer merged #10814, #10815, #10816 and #10825 (master `b186b2fc4`, 2026-12-29T00:56Z). A local merge of every open PR shows no conflicts, except #10810 (the maintainer's own, `msi.md`, known).
 
