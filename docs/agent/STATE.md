@@ -3,11 +3,12 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-30T23:47Z
+- Last updated: 2026-12-31T21:39Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
 Verify heads on GitHub before relying on them.
+- 2026-12-31T21:39Z: Lucas approved it and the review of Mike's #10810 is posted (COMMENT, on `a8a84dcd9`). Asks: drop `NOT RestrictedUserControl` from the HKLM action, one manual UAC try, resolve the `msi.md` conflict; offers e2e tests as a follow-up. After #10810 merges, bring #10773 (v26) in line.
 - 2026-12-30T23:47Z: upstream master is `941cc4013` (#10850 tar 8.1.9 and #10853 lockfile refresh merged). Test merges: all of Lucas's open master PRs merge cleanly; the four v26 PRs are mergeable. Mike's #10810 (msi.md) and #10798 (installOnQuitTest.ts) conflict with master. New PRs from others #10846, #10847, #10848, #10849, #10851 do not conflict with ours (#10847 fixes `!./` patterns in fileMatcher.ts, next to #10836). The review of #10810 is drafted, not posted, waiting for Lucas.
 
 - 2026-12-29T19:52Z: maintainer approved and merged #10778; also merged #10817 and #10818 (master `08431e309`). Master merged into #10732 `67e619dbe`, #10743 `b6577c9d6` and #10779 `5c7f063db`, which had conflicted. #10818 removed the 7.0.0 prerelease details from `auto-update.md`; #10732 follows that. Branches free.
