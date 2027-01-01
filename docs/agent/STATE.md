@@ -3,11 +3,12 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2027-01-01T21:49Z
+- Last updated: 2027-01-01T23:12Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
 Verify heads on GitHub before relying on them.
+- 2027-01-01T23:12Z (local run): #10779 `Test` failed on `5c7f063db`, the same year-rollover winPackager `LegalCopyright` snapshots as #10833 (the branch predates #10859). Not the PR's files, so no push. Needs a master merge (owner's OK). See the #10779 entry.
 - 2027-01-01T21:49Z: #10833 merged (master `dc4281f3b`): all docs PRs of Lucas except #10828 are in. #10784 conflicted with it (linux.md, targets.md): resolved, pushed as `94dfd1fab` (275 tests, validate, docs build). The maintainer started CI on #10779. All other open PRs merge cleanly.
 - 2027-01-01T17:47Z: master is `9131ce26a` (#10858, ws override). Test-merged all of Lucas's open master PRs against it.
 - 2027-01-01T15:47Z: #10833 `3f66cbf00`: the maintainer started CI and it passed. It needs a new approval (the last one was dismissed by the conflict fix).
@@ -428,6 +429,28 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
   is the cancelled superseded duplicate (13:03:27Z); its rerun (13:03:30Z) succeeded. The maintainer approved the runs:
   of 52 check-runs, 49 passed (all 42 `Test` jobs), `run-docker-build` skipped, `faraday/cage` in progress since
   2026-12-24. No reviews, no review comments; comments are changeset-bot and the owner's of 2026-12-24. Nothing to do.
+
+### #10779 — `feat/nsis-updater-install-access` (issue #10750)
+
+- Head: `5c7f063db` (master merge of 2026-12-29)
+- Status: ready for review, mergeable (state `unstable`)
+- Notification 2027-01-01 (local run, handled about 23:12Z): "checks failed on 5c7f063 (Test Linux (Shard 1), Test Linux
+  (Shard 2), Test Windows (Shard 1), (Shard 2), (Shard 5))". The maintainer approved the runs about 21:38Z. Read from the
+  check-runs at about 22:10Z: 7 `Test` jobs failed (Linux shards 1, 2; Windows shards 1, 2, 5, 7, 9). Linux shard 0 and
+  `Test e2e Auto Updater Linux (appimage-update)` were still running; every other check passed (macOS shards 0-3, other
+  Windows shards, `Test Updater`, Flatpak, Snap, the other Linux updater e2e jobs, title check); `run-docker-build`
+  skipped; `faraday/cage` in progress.
+  Cause: in every failed job the only failures are the generated `winPackager__wcs-*` tests (beta version, win zip, zip
+  artifactName, legacy win-codesign, sign: false), each `LegalCopyright` "Copyright © 2026" vs "2027" (checked in the Linux
+  shard 1 and Windows shard 1 logs; the other five jobs have no failure outside winPackager). This is the same new-year
+  failure as #10833 on 2027-01-01T03:05Z. The branch predates master's year stub (#10859). The PR's 6 files (changeset,
+  NsisUpdater.ts, index.ts, installOnNextLaunchTest.ts, nsisUpdaterInstallAccessTest.ts, auto-update.md) do not include
+  them, so it is not a fix under the standing exception. No reviews, no review comments, only the changeset-bot comment.
+- Proposed for the owner's OK: merge upstream master (`dc4281f3b`) into `feat/nsis-updater-install-access` with a merge
+  commit (GitHub reports the PR mergeable), run the updater tests and `pnpm ci:validate`, push. The maintainer then has to
+  approve the runs again.
+- Waiting on: the owner's OK for the master merge.
+- Being worked on by: nobody (2027-01-01T23:12Z)
 
 ### Closed
 
