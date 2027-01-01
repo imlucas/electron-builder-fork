@@ -3,11 +3,12 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2026-12-31T23:51Z
+- Last updated: 2027-01-01T00:47Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
 Verify heads on GitHub before relying on them.
+- 2027-01-01T00:47Z: #10831 (approved) passed its re-run: all checks green. The singleRangeReadAheadTest.ts:169 failure was a flake.
 - 2026-12-31T23:51Z: Mike merged #10830, #10846, #10847 (master `43dfe34f3`) and re-ran the failed CI of #10831. #10833 (approved) conflicted with #10830 in linux.md: resolved and pushed as `00d329163` (validate and docs build passed). All other open PRs of Lucas merge cleanly; #10836 merged locally with #10847 passes 261 tests, not pushed.
 - 2026-12-31T22:02Z: #10829 pushed as `b0cd09008` (master merged, Windows run 53043008276 passed: 104 tests). #10782 `4b08dcb6c`: Windows run 53043013926 passed (59 tests), description corrected. The two conflict with each other in msiexec.ts and msiInstall.e2e.ts: resolve in whichever merges second. Both branches free. Offered to Lucas: a PR for the flaky singleRangeReadAheadTest.ts:169.
 - 2026-12-31T21:47Z: Mike merged #10781, #10834, #10835; approved #10830, #10831, #10833. #10782: its CI passed against a master WITHOUT #10781 and would have broken the Intune test (`programFiles()` renamed); master merged and fixed, pushed as `4b08dcb6c` (Windows run 53043013926 pending). #10829 conflicted with #10781: resolved in /home/user/wt/msi-test, not pushed, waits for Windows run 53043008276. #10831 has one failing check: a timing assertion in singleRangeReadAheadTest.ts:169 on macOS, unrelated to its docs diff. #10829 is being worked on by the cloud session.
