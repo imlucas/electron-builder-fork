@@ -3,11 +3,12 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2027-01-01T03:05Z
+- Last updated: 2027-01-01T15:47Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
 Verify heads on GitHub before relying on them.
+- 2027-01-01T15:47Z: #10833 `3f66cbf00`: the maintainer started CI and it passed. It needs a new approval (the last one was dismissed by the conflict fix).
 - 2027-01-01T03:05Z (local run): notification "checks failed on 00d3291 (Test Windows (Shard 12), Test Windows (Shard 9))" for #10833. Superseded: 8 `Test` jobs failed on `00d329163` (Windows shards 0, 4, 9, 11, 12; Linux 0-2), each one the same 6 winPackager snapshots (`LegalCopyright` 2026 vs 2027; the default copyright uses the current year, appInfo.ts:168). Not the PR's files, so no push. Head is now `3f66cbf00` (contains master `c4ffb5779`, after #10859's year stub, merged 02:19Z); its `Test` run waits for approval. The 02:47Z push dismissed the maintainer's second approval (02:20Z on `00d329163`). Waiting on: the maintainer to approve the runs and re-approve. Nothing for Lucas. Branch free.
 - 2027-01-01T02:50Z: #10831 merged. It conflicted with #10833 (targets.md) and #10784 (auto-update.md): resolved, pushed as `3f66cbf00` and `0e0cbbe58` (validate, docs build; 275 tests for #10784). CI failures on #10833 (winPackager copyright snapshots, 2026 vs 2027) came from the new year; master pins the year since #10859. release/v26 has no such fix yet.
 - 2027-01-01T00:47Z: #10831 (approved) passed its re-run: all checks green. The singleRangeReadAheadTest.ts:169 failure was a flake.
