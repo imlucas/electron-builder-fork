@@ -8,7 +8,8 @@ Working state for agent sessions on the open upstream pull requests. A new sessi
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
 Verify heads on GitHub before relying on them.
-- 2027-01-01T23:12Z (local run): #10779 `Test` failed on `5c7f063db`, the same year-rollover winPackager `LegalCopyright` snapshots as #10833 (the branch predates #10859). Not the PR's files, so no push. Needs a master merge (owner's OK). See the #10779 entry.
+- 2027-01-01T23:12Z (local run): handled the "checks failed on 5c7f063" notification for #10779. Confirmed the 22:52Z diagnosis from the logs; the PR head is now `451e70b0e`. Nothing to do. See the #10779 entry.
+- 2027-01-01T22:52Z: CI failed on #10779 `5c7f063db`: winPackager copyright snapshots (2026 vs 2027) in 7 jobs, and Linux shard 0 lost its runner. Master with #10859 merged, pushed as `451e70b0e`. A waiting CI run is pinned to the master of its creation, so an approval or re-run of a run created before 2027-01-01T02:19Z fails the same way; the PR needs master merged. (Correction: #10828 is a rpm fix, not a docs PR; all docs PRs are merged.)
 - 2027-01-01T21:49Z: #10833 merged (master `dc4281f3b`): all docs PRs of Lucas except #10828 are in. #10784 conflicted with it (linux.md, targets.md): resolved, pushed as `94dfd1fab` (275 tests, validate, docs build). The maintainer started CI on #10779. All other open PRs merge cleanly.
 - 2027-01-01T17:47Z: master is `9131ce26a` (#10858, ws override). Test-merged all of Lucas's open master PRs against it.
 - 2027-01-01T15:47Z: #10833 `3f66cbf00`: the maintainer started CI and it passed. It needs a new approval (the last one was dismissed by the conflict fix).
@@ -432,7 +433,7 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
 
 ### #10779 — `feat/nsis-updater-install-access` (issue #10750)
 
-- Head: `5c7f063db` (master merge of 2026-12-29)
+- Head: `451e70b0e` (master with #10859 merged, pushed 2027-01-01T22:52Z by the cloud session; seen on GitHub 23:12Z)
 - Status: ready for review, mergeable (state `unstable`)
 - Notification 2027-01-01 (local run, handled about 23:12Z): "checks failed on 5c7f063 (Test Linux (Shard 1), Test Linux
   (Shard 2), Test Windows (Shard 1), (Shard 2), (Shard 5))". The maintainer approved the runs about 21:38Z. Read from the
@@ -446,10 +447,10 @@ docs) and #10733 (`AppUpdater.ts`); #10733, #10739 and the #10750 branch were me
   failure as #10833 on 2027-01-01T03:05Z. The branch predates master's year stub (#10859). The PR's 6 files (changeset,
   NsisUpdater.ts, index.ts, installOnNextLaunchTest.ts, nsisUpdaterInstallAccessTest.ts, auto-update.md) do not include
   them, so it is not a fix under the standing exception. No reviews, no review comments, only the changeset-bot comment.
-- Proposed for the owner's OK: merge upstream master (`dc4281f3b`) into `feat/nsis-updater-install-access` with a merge
-  commit (GitHub reports the PR mergeable), run the updater tests and `pnpm ci:validate`, push. The maintainer then has to
-  approve the runs again.
-- Waiting on: the owner's OK for the master merge.
+- Superseded while this run worked: the cloud session had already merged master and pushed `451e70b0e` (22:52Z; see the
+  top of this file). At 23:12Z only the Socket Security checks had run on that head; upstream `Test` waits for the
+  maintainer's approval. Nothing to do in this run.
+- Waiting on: the maintainer to approve the runs on `451e70b0e`, then review. Nothing for the owner.
 - Being worked on by: nobody (2027-01-01T23:12Z)
 
 ### Closed
