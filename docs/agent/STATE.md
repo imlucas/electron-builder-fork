@@ -3,11 +3,12 @@
 Working state for agent sessions on the open upstream pull requests. A new session can start from this file alone.
 
 - Branch: `agent/state` on `imlucas/electron-builder-fork`, branched from `master`. Never open it as a pull request.
-- Last updated: 2027-01-01T23:12Z
+- Last updated: 2027-01-02T17:47Z
 - Upstream: `electron-userland/electron-builder`, master at `48e86c016` (#10735 merged 2026-12-17 00:32Z)
 - Fork: `imlucas/electron-builder-fork` (renamed on 2026-12-15 from `imlucas/electron-builder`). Every PR branch lives here.
 
 Verify heads on GitHub before relying on them.
+- 2027-01-02T17:47Z: master is `92ae69c62` (#10856 js-yaml, #10865 ALSA in the default deb and rpm dependencies). Test-merged all of Lucas's open master PRs against it.
 - 2027-01-01T23:12Z (local run): handled the "checks failed on 5c7f063" notification for #10779. Confirmed the 22:52Z diagnosis from the logs; the PR head is now `451e70b0e`. Nothing to do. See the #10779 entry.
 - 2027-01-01T22:52Z: CI failed on #10779 `5c7f063db`: winPackager copyright snapshots (2026 vs 2027) in 7 jobs, and Linux shard 0 lost its runner. Master with #10859 merged, pushed as `451e70b0e`. A waiting CI run is pinned to the master of its creation, so an approval or re-run of a run created before 2027-01-01T02:19Z fails the same way; the PR needs master merged. (Correction: #10828 is a rpm fix, not a docs PR; all docs PRs are merged.)
 - 2027-01-01T21:49Z: #10833 merged (master `dc4281f3b`): all docs PRs of Lucas except #10828 are in. #10784 conflicted with it (linux.md, targets.md): resolved, pushed as `94dfd1fab` (275 tests, validate, docs build). The maintainer started CI on #10779. All other open PRs merge cleanly.
